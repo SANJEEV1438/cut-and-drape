@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <rect width="800" height="1000" fill="#250A11"/>
+  <rect x="36" y="36" width="728" height="928" fill="none" stroke="#C9A227" stroke-opacity="0.35" stroke-width="1.5"/>
+  <circle cx="400" cy="390" r="85" fill="none" stroke="#C9A227" stroke-opacity="0.5" stroke-width="1.5"/>
+  <path d="M270 590 Q400 490 530 590" fill="none" stroke="#C9A227" stroke-opacity="0.5" stroke-width="1.5"/>
+  <text x="400" y="700" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#F5EBD7" letter-spacing="4">ATELIER PORTRAIT</text>
+  <text x="400" y="740" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#C9A227" letter-spacing="4">PLACEHOLDER</text>
+</svg>

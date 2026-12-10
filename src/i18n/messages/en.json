@@ -1,0 +1,103 @@
+{
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "gallery": "Gallery",
+    "request": "Custom Request",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "status": {
+    "openNow": "Open now",
+    "closedNow": "Closed now",
+    "hours": "9:00 AM – 5:00 PM, Every day",
+    "hoursShort": "9:00 AM – 5:00 PM"
+  },
+  "common": {
+    "whatsapp": "WhatsApp Us",
+    "whatsappPrefill": "Hello Cut & Drape, I would like to enquire about tailoring / embroidery.",
+    "getDirections": "Get Directions",
+    "call": "Call",
+    "startsFrom": "starts from",
+    "viewAll": "View All",
+    "backToGallery": "Back to Gallery",
+    "orderThisDesign": "Order this design",
+    "orderPrefill": "Hello Cut & Drape, I would like to order this design: \"{title}\".",
+    "customRequestCta": "Request a Custom Design",
+    "zoom": "Zoom",
+    "language": "தமிழ்"
+  },
+  "home": {
+    "eyebrow": "Bespoke Tailoring & Hand Embroidery",
+    "headline": "Crafted to drape with quiet grace.",
+    "subheadline": "Bespoke blouses, bridal maggam, salwar suits, and precision alterations — tailored to your exact silhouette.",
+    "exploreGallery": "Explore Designs",
+    "viewServices": "View Services",
+    "featuredTitle": "Featured Needlecraft",
+    "featuredSubtitle": "Selected pieces finished in our atelier.",
+    "testimonialsTitle": "Words from Our Patrons",
+    "testimonialsSubtitle": "Quiet confidence, stitch by stitch.",
+    "visitTitle": "Visit the Atelier",
+    "visitSubtitle": "Walk in between 9:00 AM and 5:00 PM any day of the week, or message us on WhatsApp."
+  },
+  "services": {
+    "title": "Our Services",
+    "subtitle": "Bespoke tailoring, hand embroidery, and alterations tailored to your exact fit.",
+    "openEndedNote": "",
+    "addonNote": ""
+  },
+  "gallery": {
+    "title": "Embroidery Designs",
+    "subtitle": "Hand-worked maggam, aari, zardosi, and tailored silhouettes.",
+    "searchPlaceholder": "Search designs, fabrics, or threads...",
+    "allCategories": "All",
+    "empty": "No designs match your search.",
+    "fabric": "Fabric",
+    "threads": "Thread & Detailing",
+    "timeTaken": "Time Taken",
+    "completed": "Completed",
+    "estimate": "Reference Price"
+  },
+  "request": {
+    "title": "Custom Design Request",
+    "subtitle": "Share your vision, preferred date, and an optional reference photo. We will confirm details on WhatsApp.",
+    "name": "Your Name",
+    "phone": "Phone / WhatsApp Number",
+    "description": "Design & Garment Details",
+    "descriptionPlaceholder": "Describe the garment, neckline, sleeve work, fabric, or occasion...",
+    "preferredDate": "Preferred Delivery Date",
+    "in7Days": "In 7 days",
+    "in14Days": "In 14 days",
+    "in30Days": "In 30 days",
+    "referencePhoto": "Reference Photo (Optional)",
+    "chooseImage": "Choose image",
+    "submit": "Send Request via WhatsApp",
+    "submitting": "Saving request...",
+    "successTitle": "Request Saved",
+    "successBody": "Your request has been recorded. Opening WhatsApp to notify Cut & Drape...",
+    "sendAnother": "Send Another Request"
+  },
+  "about": {
+    "title": "Our Story",
+    "subtitle": "Precision pattern-making meets heirloom hand embroidery.",
+    "workshopTitle": "Inside the Atelier"
+  },
+  "contact": {
+    "title": "Visit & Contact",
+    "subtitle": "We welcome walk-ins and custom consultations daily.",
+    "phoneLabel": "Phone & WhatsApp",
+    "hoursLabel": "Opening Hours",
+    "addressLabel": "Location"
+  },
+  "offline": {
+    "title": "You're Offline",
+    "subtitle": "Previously viewed embroidery designs are shown below. Reconnect to browse the full atelier.",
+    "retry": "Try Again"
+  },
+  "footer": {
+    "rights": "Cut & Drape. All rights reserved.",
+    "tagline": "Bespoke Tailoring & Hand Embroidery",
+    "explore": "Explore",
+    "admin": "Admin"
+  }
+}

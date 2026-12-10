@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  --bg-base: #12080b;
+  --bg-maroon: #4a1420;
+  --bg-surface: #1b0b10;
+  --bg-elevated: #240f16;
+  --accent-gold: #c9a227;
+  --accent-gold-soft: rgba(201, 162, 39, 0.22);
+  --text-cream: #f5ebd7;
+  --text-muted: rgba(245, 235, 215, 0.72);
+  --border-gold: rgba(201, 162, 39, 0.28);
+}
+
+@theme inline {
+  --color-background: var(--bg-base);
+  --color-foreground: var(--text-cream);
+  --color-maroon: var(--bg-maroon);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-gold: var(--accent-gold);
+  --color-cream: var(--text-cream);
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-inter), var(--font-tamil), system-ui, sans-serif;
+  --font-tamil: var(--font-tamil), system-ui, sans-serif;
+}
+
+html {
+  background-color: var(--bg-base);
+  color: var(--text-cream);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-cream);
+  font-family: var(--font-inter), var(--font-tamil), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-cormorant), var(--font-tamil), Georgia, serif;
+}
+
+/* Tamil script vowel signs break when wide letter-spacing is applied */
+.locale-ta [class*="tracking-"] {
+  letter-spacing: 0.01em !important;
+}
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(201, 162, 39, 0.7) 50%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
