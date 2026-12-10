@@ -2,9 +2,9 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { LocaleToggle } from '@/components/layout/LocaleToggle';
 import { OpenStatus } from '@/components/public/OpenStatus';
 import type { ShopSettings } from '@/types/database';
@@ -13,7 +13,26 @@ export function Header({ settings }: { settings: ShopSettings }) {
   const t = useTranslations();
   const locale = useLocale();
   const pathname = usePathname();
+  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
+  const longPressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const longPressedRef = useRef(false);
+
+  const startLongPress = () => {
+    longPressedRef.current = false;
+    if (longPressTimer.current) clearTimeout(longPressTimer.current);
+    longPressTimer.current = setTimeout(() => {
+      longPressedRef.current = true;
+      router.push('/admin');
+    }, 800);
+  };
+
+  const cancelLongPress = () => {
+    if (longPressTimer.current) {
+      clearTimeout(longPressTimer.current);
+      longPressTimer.current = null;
+    }
+  };
 
   const prefix = locale === 'ta' ? '/ta' : '';
   const navItems = [
@@ -28,7 +47,21 @@ export function Header({ settings }: { settings: ShopSettings }) {
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border-gold)] bg-[#12080B]/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
-        <Link href={`${prefix}/`} className="group flex flex-col">
+        <Link
+          href={`${prefix}/`}
+          onPointerDown={startLongPress}
+          onPointerUp={cancelLongPress}
+          onPointerLeave={cancelLongPress}
+          onPointerCancel={cancelLongPress}
+          onContextMenu={(e) => e.preventDefault()}
+          onClick={(e) => {
+            if (longPressedRef.current) {
+              e.preventDefault();
+              longPressedRef.current = false;
+            }
+          }}
+          className="group flex select-none flex-col"
+        >
           <span className="font-display text-2xl font-semibold tracking-[0.06em] text-[var(--text-cream)] sm:text-[1.75rem]">
             {settings.business_name}
           </span>
