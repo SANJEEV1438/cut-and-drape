@@ -3,11 +3,19 @@ import { runBatchPointsExpiry } from '@/lib/loyalty/expiry';
 import { createAdminSupabaseClient } from '@/lib/supabase/admin';
 import { isSupabaseConfigured } from '@/lib/supabase/server';
 
+export function isAuthorizedCronRequest(
+  authHeader: string | null,
+  cronSecret: string | undefined
+): boolean {
+  if (!cronSecret || cronSecret.includes('your-random')) return false;
+  return authHeader === `Bearer ${cronSecret}`;
+}
+
 async function runExpiry(request: Request) {
   const cronSecret = process.env.CRON_SECRET;
   const authHeader = request.headers.get('authorization');
 
-  if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
+  if (!isAuthorizedCronRequest(authHeader, cronSecret)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 

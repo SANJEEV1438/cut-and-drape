@@ -75,14 +75,12 @@ export default async function ContactPage() {
               <Clock className="h-4 w-4 shrink-0 text-[var(--accent-gold)]" />
               <span>{t('status.hoursShort')}</span>
             </div>
-            <div className="mt-2 inline-flex items-center gap-2 text-xs text-[var(--text-muted)]">
-              <span
-                className={`h-2 w-2 rounded-full ${
-                  openNow ? 'bg-emerald-400' : 'bg-rose-400/80'
-                }`}
-              />
-              {openNow ? t('status.openNow') : t('status.closedNow')}
-            </div>
+            {openNow && (
+              <div className="mt-2 inline-flex items-center gap-2 text-xs text-[var(--text-muted)]">
+                <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                {t('status.openNow')}
+              </div>
+            )}
           </div>
 
           <div className="gold-rule" />

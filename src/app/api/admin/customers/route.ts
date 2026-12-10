@@ -2,8 +2,16 @@ import { NextResponse } from 'next/server';
 import { getLocalStore } from '@/lib/billing/local-store';
 import { getAvailablePointsBalance } from '@/lib/loyalty/ledger';
 import { createServerSupabaseClient, isSupabaseConfigured } from '@/lib/supabase/server';
+import { assertAdminApi } from '@/lib/supabase/session';
 
 export async function GET(request: Request) {
+  const auth = await assertAdminApi();
+  if (!auth.ok) {
+    return NextResponse.json(
+      { error: auth.status === 401 ? 'Unauthorized' : 'Forbidden' },
+      { status: auth.status }
+    );
+  }
   const { searchParams } = new URL(request.url);
   const phone = searchParams.get('phone')?.trim();
 
@@ -29,10 +37,6 @@ export async function GET(request: Request) {
   }
 
   const supabase = await createServerSupabaseClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
   if (phone) {
     const { data: customer } = await supabase

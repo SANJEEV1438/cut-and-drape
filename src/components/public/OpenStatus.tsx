@@ -23,18 +23,20 @@ export function OpenStatus({
     return () => clearInterval(timer);
   }, [openTime, closeTime]);
 
+  if (!openNow && !showHours) return null;
+
   return (
     <span
       className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-gold)] bg-[var(--bg-surface)] px-3 py-1 text-xs tracking-wide text-[var(--text-cream)]"
       title={t('status.hours')}
     >
-      <span
-        className={`h-1.5 w-1.5 shrink-0 rounded-full ${
-          openNow ? 'bg-emerald-400' : 'bg-rose-400/80'
-        }`}
-      />
-      <span>{openNow ? t('status.openNow') : t('status.closedNow')}</span>
-      {showHours && <span className="text-[var(--text-muted)]">· {t('status.hours')}</span>}
+      {openNow && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />}
+      {openNow && <span>{t('status.openNow')}</span>}
+      {showHours && (
+        <span className="text-[var(--text-muted)]">
+          {openNow ? `· ${t('status.hours')}` : t('status.hours')}
+        </span>
+      )}
     </span>
   );
 }

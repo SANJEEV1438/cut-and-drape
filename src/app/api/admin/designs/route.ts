@@ -2,8 +2,16 @@ import { NextResponse } from 'next/server';
 import { FALLBACK_DESIGNS, FALLBACK_DESIGN_CATEGORIES } from '@/lib/fallback-data';
 import { createUniqueSlug } from '@/lib/slug';
 import { createServerSupabaseClient, isSupabaseConfigured } from '@/lib/supabase/server';
+import { assertAdminApi } from '@/lib/supabase/session';
 
 export async function GET() {
+  const auth = await assertAdminApi();
+  if (!auth.ok) {
+    return NextResponse.json(
+      { error: auth.status === 401 ? 'Unauthorized' : 'Forbidden' },
+      { status: auth.status }
+    );
+  }
   if (!isSupabaseConfigured()) {
     return NextResponse.json({
       categories: FALLBACK_DESIGN_CATEGORIES,
@@ -38,6 +46,13 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const auth = await assertAdminApi();
+  if (!auth.ok) {
+    return NextResponse.json(
+      { error: auth.status === 401 ? 'Unauthorized' : 'Forbidden' },
+      { status: auth.status }
+    );
+  }
   try {
     const body = await request.json();
     const {
@@ -89,12 +104,6 @@ export async function POST(request: Request) {
     }
 
     const supabase = await createServerSupabaseClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
 
     const { data: design, error: insertErr } = await supabase
       .from('designs')

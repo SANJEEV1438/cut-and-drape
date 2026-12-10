@@ -1,8 +1,16 @@
 import { NextResponse } from 'next/server';
 import { FALLBACK_ABOUT, FALLBACK_TESTIMONIALS } from '@/lib/fallback-data';
 import { createServerSupabaseClient, isSupabaseConfigured } from '@/lib/supabase/server';
+import { assertAdminApi } from '@/lib/supabase/session';
 
 export async function GET() {
+  const auth = await assertAdminApi();
+  if (!auth.ok) {
+    return NextResponse.json(
+      { error: auth.status === 401 ? 'Unauthorized' : 'Forbidden' },
+      { status: auth.status }
+    );
+  }
   if (!isSupabaseConfigured()) {
     return NextResponse.json({
       testimonials: FALLBACK_TESTIMONIALS,
@@ -23,16 +31,19 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const auth = await assertAdminApi();
+  if (!auth.ok) {
+    return NextResponse.json(
+      { error: auth.status === 401 ? 'Unauthorized' : 'Forbidden' },
+      { status: auth.status }
+    );
+  }
   const body = await request.json();
   if (!isSupabaseConfigured()) {
     return NextResponse.json({ ok: true, mode: 'local-preview', testimonial: { id: `t-${Date.now()}`, ...body } });
   }
 
   const supabase = await createServerSupabaseClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
   const { data, error } = await supabase
     .from('testimonials')
@@ -50,16 +61,19 @@ export async function POST(request: Request) {
 }
 
 export async function PATCH(request: Request) {
+  const auth = await assertAdminApi();
+  if (!auth.ok) {
+    return NextResponse.json(
+      { error: auth.status === 401 ? 'Unauthorized' : 'Forbidden' },
+      { status: auth.status }
+    );
+  }
   const body = await request.json();
   if (!isSupabaseConfigured()) {
     return NextResponse.json({ ok: true, mode: 'local-preview' });
   }
 
   const supabase = await createServerSupabaseClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
   if (body.kind === 'about') {
     const { data, error } = await supabase
@@ -94,6 +108,13 @@ export async function PATCH(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+  const auth = await assertAdminApi();
+  if (!auth.ok) {
+    return NextResponse.json(
+      { error: auth.status === 401 ? 'Unauthorized' : 'Forbidden' },
+      { status: auth.status }
+    );
+  }
   const { searchParams } = new URL(request.url);
   const id = searchParams.get('id');
   if (!id) return NextResponse.json({ error: 'Missing id' }, { status: 400 });
@@ -103,10 +124,6 @@ export async function DELETE(request: Request) {
   }
 
   const supabase = await createServerSupabaseClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
   const { error } = await supabase.from('testimonials').delete().eq('id', id);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });

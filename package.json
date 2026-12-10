@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --import ./tests/register-alias.mjs --test tests/billing/calculations.test.ts tests/loyalty/ledger.test.ts tests/images/crop.test.ts"
+    "test": "node --import ./tests/register-alias.mjs --test tests/billing/calculations.test.ts tests/loyalty/ledger.test.ts tests/images/crop.test.ts tests/admin/auth.test.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -20,6 +20,7 @@
     "pdf-lib": "^1.17.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
     "sharp": "^0.35.6",
     "xlsx": "^0.18.5"
   },

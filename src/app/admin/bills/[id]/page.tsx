@@ -1,4 +1,3 @@
-import { AdminShell } from '@/components/admin/AdminShell';
 import { BillDetailAdmin } from '@/components/admin/BillDetailAdmin';
 import { getServicesWithPrices, getShopSettings } from '@/lib/data';
 
@@ -14,8 +13,13 @@ export default async function AdminBillDetailPage({
   ]);
 
   return (
-    <AdminShell title="Bill Details">
-      <BillDetailAdmin billId={id} priceItems={items} settings={settings} />
-    </AdminShell>
+    <div>
+      <h1 className="font-display text-3xl font-medium text-[var(--text-cream)] sm:text-4xl">
+        Bill Details
+      </h1>
+      <div className="mt-6">
+        <BillDetailAdmin billId={id} priceItems={items} settings={settings} />
+      </div>
+    </div>
   );
 }

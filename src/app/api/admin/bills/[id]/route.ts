@@ -8,12 +8,20 @@ import {
   reverseBillPoints,
 } from '@/lib/loyalty/ledger';
 import { createServerSupabaseClient, isSupabaseConfigured } from '@/lib/supabase/server';
+import { assertAdminApi } from '@/lib/supabase/session';
 import type { BillAddon } from '@/types/database';
 
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const auth = await assertAdminApi();
+  if (!auth.ok) {
+    return NextResponse.json(
+      { error: auth.status === 401 ? 'Unauthorized' : 'Forbidden' },
+      { status: auth.status }
+    );
+  }
   const { id } = await params;
 
   if (!isSupabaseConfigured()) {
@@ -28,10 +36,6 @@ export async function GET(
   }
 
   const supabase = await createServerSupabaseClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
   const [{ data: bill, error }, { data: changeLog }] = await Promise.all([
     supabase
@@ -54,6 +58,13 @@ export async function PATCH(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const auth = await assertAdminApi();
+  if (!auth.ok) {
+    return NextResponse.json(
+      { error: auth.status === 401 ? 'Unauthorized' : 'Forbidden' },
+      { status: auth.status }
+    );
+  }
   const { id } = await params;
   const body = await request.json();
 
@@ -167,10 +178,6 @@ export async function PATCH(
   }
 
   const supabase = await createServerSupabaseClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
   const { data: existing, error: fetchErr } = await supabase
     .from('bills')
@@ -205,7 +212,7 @@ export async function PATCH(
 
     await supabase.from('bill_change_log').insert({
       bill_id: id,
-      changed_by: user.id,
+      changed_by: auth.userId,
       summary: `Cancelled ${existing.bill_number} (points reversed)`,
       diff: { action: 'cancel' },
     });
@@ -296,7 +303,7 @@ export async function PATCH(
 
   await supabase.from('bill_change_log').insert({
     bill_id: id,
-    changed_by: user.id,
+    changed_by: auth.userId,
     summary: `Edited ${existing.bill_number}: Total ₹${existing.total} → ₹${totals.total}`,
     diff: {
       prevTotal: existing.total,

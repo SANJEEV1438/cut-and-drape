@@ -2,19 +2,23 @@ import { NextResponse } from 'next/server';
 import { getLocalStore } from '@/lib/billing/local-store';
 import { resolveStorageUrl } from '@/lib/data';
 import { createServerSupabaseClient, isSupabaseConfigured } from '@/lib/supabase/server';
+import { assertAdminApi } from '@/lib/supabase/session';
 
 export async function GET() {
+  const auth = await assertAdminApi();
+  if (!auth.ok) {
+    return NextResponse.json(
+      { error: auth.status === 401 ? 'Unauthorized' : 'Forbidden' },
+      { status: auth.status }
+    );
+  }
+
   if (!isSupabaseConfigured()) {
     const store = getLocalStore();
     return NextResponse.json({ enquiries: store.enquiries });
   }
 
   const supabase = await createServerSupabaseClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-
   const { data, error } = await supabase
     .from('enquiries')
     .select('*')
@@ -33,6 +37,14 @@ export async function GET() {
 }
 
 export async function PATCH(request: Request) {
+  const auth = await assertAdminApi();
+  if (!auth.ok) {
+    return NextResponse.json(
+      { error: auth.status === 401 ? 'Unauthorized' : 'Forbidden' },
+      { status: auth.status }
+    );
+  }
+
   const body = await request.json();
   const { id, status } = body;
   if (!id || !['new', 'contacted', 'done'].includes(status)) {
@@ -47,11 +59,6 @@ export async function PATCH(request: Request) {
   }
 
   const supabase = await createServerSupabaseClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-
   const { data, error } = await supabase
     .from('enquiries')
     .update({ status })

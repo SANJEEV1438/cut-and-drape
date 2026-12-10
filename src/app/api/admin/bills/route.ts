@@ -7,9 +7,17 @@ import {
   redeemPointsFIFO,
 } from '@/lib/loyalty/ledger';
 import { createServerSupabaseClient, isSupabaseConfigured } from '@/lib/supabase/server';
+import { assertAdminApi } from '@/lib/supabase/session';
 import type { BillAddon, BillItem } from '@/types/database';
 
 export async function GET(request: Request) {
+  const auth = await assertAdminApi();
+  if (!auth.ok) {
+    return NextResponse.json(
+      { error: auth.status === 401 ? 'Unauthorized' : 'Forbidden' },
+      { status: auth.status }
+    );
+  }
   const { searchParams } = new URL(request.url);
   const q = searchParams.get('q')?.trim().toLowerCase() || '';
   const from = searchParams.get('from') || '';
@@ -38,10 +46,6 @@ export async function GET(request: Request) {
   }
 
   const supabase = await createServerSupabaseClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
   let query = supabase
     .from('bills')
@@ -68,6 +72,13 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const auth = await assertAdminApi();
+  if (!auth.ok) {
+    return NextResponse.json(
+      { error: auth.status === 401 ? 'Unauthorized' : 'Forbidden' },
+      { status: auth.status }
+    );
+  }
   try {
     const body = await request.json();
     const customerName = String(body.customer_name || '').trim();
@@ -184,10 +195,6 @@ export async function POST(request: Request) {
     }
 
     const supabase = await createServerSupabaseClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
     // Upsert customer by unique phone
     const { data: customer, error: custErr } = await supabase
@@ -260,7 +267,7 @@ export async function POST(request: Request) {
     await supabase.from('bill_items').insert(billItemsPayload);
     await supabase.from('bill_change_log').insert({
       bill_id: bill.id,
-      changed_by: user.id,
+      changed_by: auth.userId,
       summary: `Created ${billNumber} (Total ₹${totals.total})`,
       diff: { action: 'create', total: totals.total, points_earned: totals.pointsEarned },
     });

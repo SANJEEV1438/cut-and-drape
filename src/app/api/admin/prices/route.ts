@@ -1,8 +1,17 @@
 import { NextResponse } from 'next/server';
 import { FALLBACK_PRICE_ITEMS, FALLBACK_SERVICE_CATEGORIES } from '@/lib/fallback-data';
 import { createServerSupabaseClient, isSupabaseConfigured } from '@/lib/supabase/server';
+import { assertAdminApi } from '@/lib/supabase/session';
 
 export async function GET() {
+  const auth = await assertAdminApi();
+  if (!auth.ok) {
+    return NextResponse.json(
+      { error: auth.status === 401 ? 'Unauthorized' : 'Forbidden' },
+      { status: auth.status }
+    );
+  }
+
   if (!isSupabaseConfigured()) {
     return NextResponse.json({
       categories: FALLBACK_SERVICE_CATEGORIES,
@@ -27,6 +36,14 @@ export async function GET() {
 }
 
 export async function PATCH(request: Request) {
+  const auth = await assertAdminApi();
+  if (!auth.ok) {
+    return NextResponse.json(
+      { error: auth.status === 401 ? 'Unauthorized' : 'Forbidden' },
+      { status: auth.status }
+    );
+  }
+
   const body = await request.json();
   const { id, name_en, name_ta, min_price, max_price, open_ended, is_active } = body;
 
@@ -37,11 +54,6 @@ export async function PATCH(request: Request) {
   }
 
   const supabase = await createServerSupabaseClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-
   const { data, error } = await supabase
     .from('price_items')
     .update({

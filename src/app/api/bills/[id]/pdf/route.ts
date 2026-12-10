@@ -12,7 +12,10 @@ export async function GET(
 ) {
   const auth = await assertAdminApi();
   if (!auth.ok) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    return NextResponse.json(
+      { error: auth.status === 401 ? 'Unauthorized' : 'Forbidden' },
+      { status: auth.status }
+    );
   }
   const { id } = await params;
   const settings = await getShopSettings();

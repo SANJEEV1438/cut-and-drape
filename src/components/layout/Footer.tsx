@@ -26,14 +26,12 @@ export function Footer({ settings }: { settings: ShopSettings }) {
             <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
               {t('footer.tagline')}
             </p>
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-[var(--border-gold)] px-3 py-1 text-xs">
-              <span
-                className={`h-2 w-2 rounded-full ${
-                  openNow ? 'bg-emerald-400' : 'bg-rose-400/80'
-                }`}
-              />
-              <span>{openNow ? t('status.openNow') : t('status.closedNow')}</span>
-            </div>
+            {openNow && (
+              <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-[var(--border-gold)] px-3 py-1 text-xs">
+                <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                <span>{t('status.openNow')}</span>
+              </div>
+            )}
           </div>
 
           <div className="space-y-3 text-sm">
@@ -93,9 +91,6 @@ export function Footer({ settings }: { settings: ShopSettings }) {
               </Link>
               <Link href={`${prefix}/contact`} className="hover:text-[var(--text-cream)]">
                 {t('nav.contact')}
-              </Link>
-              <Link href="/admin" className="hover:text-[var(--text-cream)]">
-                {t('footer.admin')}
               </Link>
             </div>
           </div>

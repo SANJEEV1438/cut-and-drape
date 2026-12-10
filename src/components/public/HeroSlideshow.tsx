@@ -79,15 +79,16 @@ export function HeroSlideshow({ designs, settings }: HeroSlideshowProps) {
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-2xl"
         >
-          {/* Open / Closed badge */}
+          {/* Open / Hours badge */}
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--border-gold)] bg-[#1B0B10]/85 px-3.5 py-1.5 text-xs tracking-wide text-[var(--text-cream)] backdrop-blur-sm">
-            <span
-              className={`h-2 w-2 shrink-0 rounded-full ${
-                openNow ? 'bg-emerald-400' : 'bg-rose-400/80'
-              }`}
-            />
-            <span>{openNow ? t('status.openNow') : t('status.closedNow')}</span>
-            <span className="text-[var(--text-muted)]">· {t('status.hours')}</span>
+            {openNow && (
+              <>
+                <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
+                <span>{t('status.openNow')}</span>
+                <span className="text-[var(--text-muted)]">·</span>
+              </>
+            )}
+            <span className="text-[var(--text-muted)]">{t('status.hours')}</span>
           </div>
 
           <p className="text-xs uppercase tracking-[0.26em] text-[var(--accent-gold)]">

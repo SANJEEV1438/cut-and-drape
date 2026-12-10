@@ -1,6 +1,5 @@
 import { Award, FileText, Image as ImageIcon, Inbox, Plus, Receipt, Settings, Tag } from 'lucide-react';
 import Link from 'next/link';
-import { AdminShell } from '@/components/admin/AdminShell';
 
 const CARDS = [
   {
@@ -13,13 +12,13 @@ const CARDS = [
   {
     href: '/admin/designs',
     title: 'Designs & Upload',
-    desc: 'Upload photos with studio background removal, edit details, hide, or reorder featured pieces.',
+    desc: 'Upload photos with 4:5 WebP crop, edit details, hide, or reorder featured pieces.',
     icon: ImageIcon,
   },
   {
     href: '/admin/bills',
     title: 'Bills & Daily Summary',
-    desc: 'Search bills, view daily billed/collected totals, and send balance-due WhatsApp reminders.',
+    desc: 'Search bills, view daily billed & points issued totals, and share PDFs.',
     icon: Receipt,
   },
   {
@@ -31,7 +30,7 @@ const CARDS = [
   {
     href: '/admin/prices',
     title: 'Price List Editor',
-    desc: 'Update English & Tamil names, min/max prices, and open-ended flags live.',
+    desc: 'Update English & Tamil names, min/max prices, and open-ended flags.',
     icon: Tag,
   },
   {
@@ -56,8 +55,11 @@ const CARDS = [
 
 export default function AdminDashboardPage() {
   return (
-    <AdminShell title="Atelier Dashboard">
-      <div className="grid gap-4 sm:grid-cols-2">
+    <div>
+      <h1 className="font-display text-3xl font-medium text-[var(--text-cream)] sm:text-4xl">
+        Atelier Dashboard
+      </h1>
+      <div className="mt-6 grid gap-4 sm:grid-cols-2">
         {CARDS.map((card) => {
           const Icon = card.icon;
           return (
@@ -85,6 +87,6 @@ export default function AdminDashboardPage() {
           );
         })}
       </div>
-    </AdminShell>
+    </div>
   );
 }
